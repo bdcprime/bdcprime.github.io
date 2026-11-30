@@ -1,0 +1,14 @@
+{
+  "name": "Bhavesh Chaudhary — Android apps",
+  "short_name": "Bhavesh",
+  "description": "Android apps built and shipped directly, with APK downloads.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06060A",
+  "theme_color": "#06060A",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
