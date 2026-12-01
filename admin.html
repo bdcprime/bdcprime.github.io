@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Private — Bhavesh Chaudhary</title>
+<meta name="theme-color" content="#06060A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2335D6F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,Arial' font-size='17' font-weight='700' fill='%2307070C'%3EBDC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css?v=2">
+<link rel="stylesheet" href="assets/css/vault.css?v=2">
+<style>
+  .admin { min-height: 100svh; display: grid; place-items: center; padding: var(--pad); }
+  .admin__inner { text-align: center; max-width: 30rem; }
+  .admin__title { font-size: clamp(1.4rem, 6vw, 2rem); margin-top: 0.6rem; }
+  .admin__note { color: var(--muted); font-size: var(--fs-sm); margin-top: 0.6rem; }
+  .admin__back { display: inline-block; margin-top: 1.2rem; font-size: var(--fs-sm); color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+
+<main class="admin">
+  <div class="admin__inner">
+    <p class="eyebrow"><span class="num">BDC</span><span>Private</span></p>
+    <h1 class="admin__title">Your private area.</h1>
+    <p class="admin__note">
+      Unlisted page. The lock opens automatically below. This is a curtain, not a
+      safe — the page is static, so the PIN and the photo paths can be read by
+      anyone who opens the page source.
+    </p>
+    <a class="admin__back" href="index.html">← Back to the site</a>
+  </div>
+</main>
+
+<script src="assets/js/vault.js?v=2"></script>
+<script>
+  /* open the vault as soon as the page is ready */
+  (function () {
+    function openIt() {
+      var btn = document.querySelector('.vault-btn');
+      if (btn) btn.click();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(openIt, 80); });
+    } else {
+      setTimeout(openIt, 80);
+    }
+  })();
+</script>
+</body>
+</html>
