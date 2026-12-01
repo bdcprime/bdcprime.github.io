@@ -410,12 +410,12 @@ html[lang="gu"] .status-card__rows dt { letter-spacing: 0; text-transform: none;
 .mail:hover { border-color: var(--cyan); color: #d6f4ff; }
 
 /* --- footer -------------------------------------------------------------- */
-.footer { border-top: 1px solid var(--line); padding-block: 1.75rem; padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)); }
+.footer { border-top: 1px solid var(--line); padding-top: 1.75rem; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 .footer__inner { display: grid; gap: 0.5rem; }
 .footer__brand { font-size: var(--fs-sm); }
 .footer__meta { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
 @media (min-width: 640px) {
-  .footer__inner { grid-template-columns: 1fr auto; align-items: center; }
+  .footer__inner { grid-template-columns: 1fr auto; align-items: center; padding-right: 4.5rem; }
   .footer__meta { text-align: right; }
 }
 

@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Private vault — ultra edition
+   Private vault — ultra edition v2
 
    IMPORTANT, read once: this is a curtain, not a safe. The page is static, so
-   the PIN, the folder password and the photo paths are visible in the page
+   the PIN, the folder passwords and the photo paths are visible in the page
    source, and any photo can be opened by its direct URL. It keeps things from
    casual eyes. It is not protection against a technical visitor.
 
-   Edit the block below to change the numbers, add folders or add photos.
+   Edit the block below to change the PIN, add folders or add photos.
    ========================================================================== */
 
 window.BC_VAULT = {
-  pin: "9265",
+  pin: "926543",              /* six digits */
   folders: [
     {
       id: "photos",
@@ -22,6 +22,15 @@ window.BC_VAULT = {
         // { src: "private/photos/family-02.jpg", caption: "Diwali 2026" }
       ]
     }
+    /* Add more folders like this — the deck grows on its own:
+    ,{
+      id: "screens",
+      name: "App screens",
+      nameGu: "એપ સ્ક્રીન",
+      password: "5678",
+      items: []
+    }
+    */
   ]
 };
 
@@ -33,15 +42,17 @@ window.BC_VAULT = {
   var T = {
     en: {
       button: 'Private vault',
-      kicker: 'Private',
-      pinTitle: 'Enter your PIN',
-      pinHint: 'Four digits. The vault opens on the last one.',
-      unlock: 'Unlock',
-      wrongPin: 'Wrong PIN. Try again.',
+      kicker: 'Restricted',
+      pinTitle: 'Enter the code',
+      pinHint: 'Six digits. The vault opens on the last one.',
+      unlock: 'Unlock vault',
+      wrongPin: 'Wrong code. Try again.',
       foldersTitle: 'Your folders',
-      foldersHint: 'Choose a folder. Each one asks for its own password.',
+      foldersHint: 'Each folder has its own password.',
+      folders: 'Folders',
       locked: 'Locked',
       photos: 'photos',
+      photo: 'photo',
       folder: 'folder',
       passwordTitle: 'Password for',
       passwordHint: 'This folder needs its own password.',
@@ -49,23 +60,25 @@ window.BC_VAULT = {
       passwordPlaceholder: 'Password',
       wrongPassword: 'Wrong password. Try again.',
       back: 'Back to folders',
-      emptyTitle: 'No photos yet',
+      emptyTitle: 'This folder is empty',
       emptyText: 'Add image files to private/photos/ and list them in assets/js/vault.js — each one appears here straight away.',
       close: 'Close',
       closePhoto: 'Close photo',
-      pinLabel: 'PIN digit'
+      pinLabel: 'Code digit'
     },
     gu: {
       button: 'ખાનગી વૉલ્ટ',
-      kicker: 'ખાનગી',
-      pinTitle: 'તમારો પિન દાખલ કરો',
-      pinHint: 'ચાર આંકડા. છેલ્લા આંકડા પર વૉલ્ટ ખુલી જશે.',
-      unlock: 'ખોલો',
-      wrongPin: 'ખોટો પિન. ફરી પ્રયત્ન કરો.',
+      kicker: 'પ્રતિબંધિત',
+      pinTitle: 'કોડ દાખલ કરો',
+      pinHint: 'છ આંકડા. છેલ્લા આંકડા પર વૉલ્ટ ખુલી જશે.',
+      unlock: 'વૉલ્ટ ખોલો',
+      wrongPin: 'ખોટો કોડ. ફરી પ્રયત્ન કરો.',
       foldersTitle: 'તમારા ફોલ્ડર્સ',
-      foldersHint: 'એક ફોલ્ડર પસંદ કરો. દરેક પોતાનો પાસવર્ડ માંગશે.',
+      foldersHint: 'દરેક ફોલ્ડરનો પોતાનો પાસવર્ડ છે.',
+      folders: 'ફોલ્ડર્સ',
       locked: 'લોક',
       photos: 'ફોટા',
+      photo: 'ફોટો',
       folder: 'ફોલ્ડર',
       passwordTitle: 'પાસવર્ડ —',
       passwordHint: 'આ ફોલ્ડરને પોતાનો પાસવર્ડ જોઈએ.',
@@ -73,11 +86,11 @@ window.BC_VAULT = {
       passwordPlaceholder: 'પાસવર્ડ',
       wrongPassword: 'ખોટો પાસવર્ડ. ફરી પ્રયત્ન કરો.',
       back: 'ફોલ્ડર્સ પર પાછા',
-      emptyTitle: 'હજુ કોઈ ફોટા નથી',
+      emptyTitle: 'આ ફોલ્ડર ખાલી છે',
       emptyText: 'private/photos/ માં ઇમેજ ફાઇલો ઉમેરો અને assets/js/vault.js માં તેમની યાદી બનાવો — દરેક ફોટો તરત જ અહીં દેખાશે.',
       close: 'બંધ કરો',
       closePhoto: 'ફોટો બંધ કરો',
-      pinLabel: 'પિન આંકડો'
+      pinLabel: 'કોડ આંકડો'
     }
   };
 
@@ -94,12 +107,12 @@ window.BC_VAULT = {
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  var ICON_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.4" r="1.3"/></svg>';
-  var ICON_FOLDER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.6A2.1 2.1 0 0 1 5.6 5.5h3.5l2 2.4h7.3a2.1 2.1 0 0 1 2.1 2.1v7.3a2.1 2.1 0 0 1-2.1 2.1H5.6a2.1 2.1 0 0 1-2.1-2.1z"/></svg>';
+  var ICON_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" y="10.4" width="15.2" height="10.2" rx="2.8"/><path d="M8 10.4V7.9a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.4" r="1.4"/></svg>';
+  var ICON_FOLDER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 7.6a2.2 2.2 0 0 1 2.2-2.2h3.4l2.1 2.5h7.2a2.2 2.2 0 0 1 2.2 2.2v7.1a2.2 2.2 0 0 1-2.2 2.2H5.6a2.2 2.2 0 0 1-2.2-2.2z"/></svg>';
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_BACK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4"/></svg>';
 
-  var btn, root, scroll, panel, lastFocus = null;
+  var btn, root, scroll, lastFocus = null;
   var state = { view: 'pin', folder: null };
 
   function build() {
@@ -137,7 +150,6 @@ window.BC_VAULT = {
     render();
     root.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
-    setTimeout(focusFirst, 60);
   }
 
   function close() {
@@ -146,16 +158,9 @@ window.BC_VAULT = {
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  function focusFirst() {
-    var el = scroll.querySelector('input');
-    if (el) el.focus();
-  }
+  function level(n) { root.setAttribute('data-level', String(n)); }
 
-  function level(n) {
-    root.setAttribute('data-level', String(n));
-  }
-
-  function head(titleKey, sub, withMark) {
+  function head(titleKey, sub, withEmblem) {
     var rail = '<div class="vault__rail" aria-hidden="true">' +
       '<span class="vault__dot' + (state.view === 'pin' ? ' is-on' : '') + '"></span>' +
       '<span class="vault__dot' + (state.view === 'folders' || state.view === 'password' ? ' is-on' : '') + '"></span>' +
@@ -164,14 +169,20 @@ window.BC_VAULT = {
     return '' +
       '<div class="vault__head">' +
         '<div>' +
-          (withMark ? '<span class="vault__mark">' + ICON_LOCK + '</span>' : '') +
-          '<p class="vault__kicker">' + esc(t('kicker')) + '</p>' +
+          (withEmblem ? '<span class="vault__emblem">' + ICON_LOCK + '</span>' : '') +
+          '<p class="vault__kicker"><i aria-hidden="true"></i>' + esc(t('kicker')) + '</p>' +
           '<h2 class="vault__title" id="vault-title">' + esc(titleKey) + '</h2>' +
         '</div>' +
         '<button type="button" class="vault__close" data-close aria-label="' + esc(t('close')) + '">' + ICON_CLOSE + '</button>' +
       '</div>' +
       (sub ? '<p class="vault__hint">' + esc(sub) + '</p>' : '') +
-      rail;
+      rail +
+      '';
+  }
+
+  function foot() {
+    return '<p class="vault__foot"><span>BDC · private</span><i aria-hidden="true"></i><span>' +
+      String(VAULT.pin || '').length + '-digit</span></p>';
   }
 
   function render() {
@@ -186,47 +197,41 @@ window.BC_VAULT = {
     if (b) b.addEventListener('click', close);
   }
 
-  /* --- level 1: PIN ------------------------------------------------------ */
+  /* --- level 1: code pad ------------------------------------------------- */
   function renderPin() {
+    var len = Math.max(4, String(VAULT.pin || '').length);
     var boxes = '';
-    for (var i = 0; i < 4; i++) {
-      boxes += '<input class="pin__box" type="tel" inputmode="numeric" autocomplete="off" ' +
+    for (var i = 0; i < len; i++) {
+      boxes += '<input class="pin__box" type="password" inputmode="numeric" autocomplete="off" ' +
         'maxlength="1" data-pin="' + i + '" aria-label="' + esc(t('pinLabel')) + ' ' + (i + 1) + '">';
     }
 
     scroll.innerHTML = head(t('pinTitle'), t('pinHint'), true) +
       '<form class="vault__form" novalidate>' +
-        '<div class="pin">' + boxes + '</div>' +
+        '<div class="pin" style="grid-template-columns:repeat(' + len + ',1fr)">' + boxes + '</div>' +
         '<p class="vault__msg" role="status" aria-live="polite"></p>' +
         '<button type="submit" class="vault__cta">' + esc(t('unlock')) + '</button>' +
-      '</form>';
+      '</form>' + foot();
     wireClose();
 
     var form = scroll.querySelector('form');
     var inputs = Array.prototype.slice.call(scroll.querySelectorAll('.pin__box'));
     var msg = scroll.querySelector('.vault__msg');
 
-    function value() {
-      return inputs.map(function (el) { return el.value; }).join('');
-    }
-
-    function submitIfFull() {
-      if (value().length === 4) check();
-    }
+    function value() { return inputs.map(function (el) { return el.value; }).join(''); }
+    function maybeSubmit() { if (value().length === len) check(); }
 
     function check() {
       if (value() === String(VAULT.pin)) {
         msg.textContent = '';
-        msg.classList.add('is-ok');
         state.view = 'folders';
         render();
       } else {
-        msg.classList.remove('is-ok');
         msg.textContent = t('wrongPin');
         inputs.forEach(function (el) { el.value = ''; el.classList.remove('is-filled'); });
         inputs[0].focus();
         root.classList.add('is-shaking');
-        setTimeout(function () { root.classList.remove('is-shaking'); }, 420);
+        setTimeout(function () { root.classList.remove('is-shaking'); }, 440);
       }
     }
 
@@ -235,7 +240,7 @@ window.BC_VAULT = {
         el.value = el.value.replace(/\D/g, '').slice(0, 1);
         el.classList.toggle('is-filled', !!el.value);
         if (el.value && idx < inputs.length - 1) inputs[idx + 1].focus();
-        submitIfFull();
+        maybeSubmit();
       });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'Backspace' && !el.value && idx > 0) {
@@ -246,28 +251,30 @@ window.BC_VAULT = {
       });
       el.addEventListener('paste', function (e) {
         var text = (e.clipboardData || window.clipboardData).getData('text') || '';
-        var digits = text.replace(/\D/g, '').slice(0, 4);
+        var digits = text.replace(/\D/g, '').slice(0, len);
         if (!digits) return;
         e.preventDefault();
         digits.split('').forEach(function (d, i) {
           if (inputs[i]) { inputs[i].value = d; inputs[i].classList.add('is-filled'); }
         });
-        inputs[Math.min(digits.length, 3)].focus();
-        submitIfFull();
+        inputs[Math.min(digits.length, len - 1)].focus();
+        maybeSubmit();
       });
     });
 
     form.addEventListener('submit', function (e) { e.preventDefault(); check(); });
-    setTimeout(function () { if (inputs[0]) inputs[0].focus(); }, 40);
+    setTimeout(function () { if (inputs[0]) inputs[0].focus(); }, 60);
   }
 
-  /* --- level 2: folders -------------------------------------------------- */
+  /* --- level 2: folder deck ---------------------------------------------- */
   function folderName(f) {
     return (lang() === 'gu' && f && f.nameGu) ? f.nameGu : (f ? f.name : '');
   }
+  function plural(n, one, many) { return n + ' ' + t(n === 1 ? one : many); }
 
   function renderFolders() {
-    var cards = (VAULT.folders || []).map(function (f, i) {
+    var list = VAULT.folders || [];
+    var cards = list.map(function (f, i) {
       var count = (f.items || []).length;
       return '' +
         '<button type="button" class="vault-folder" data-folder="' + i + '">' +
@@ -276,24 +283,26 @@ window.BC_VAULT = {
             '<svg class="vault-folder__lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.4"/><path d="M8.5 11V8.6a3.5 3.5 0 0 1 7 0V11"/></svg>' +
           '</span>' +
           '<span class="vault-folder__name">' + esc(folderName(f)) + '</span>' +
-          '<span class="vault-folder__meta">' + esc(t('locked')) + ' · ' + count + ' ' + esc(t('photos')) + '</span>' +
+          '<span class="vault-folder__meta">' + esc(t('locked')) + ' · ' + plural(count, 'photo', 'photos') + '</span>' +
         '</button>';
     }).join('');
 
     scroll.innerHTML = head(t('foldersTitle'), t('foldersHint'), false) +
-      '<div class="vault__folders">' + cards + '</div>';
+      '<div class="vault__label"><span>' + esc(t('folders')) + '</span>' +
+      '<span class="vault__count">' + list.length + '</span></div>' +
+      '<div class="vault__folders">' + cards + '</div>' + foot();
     wireClose();
 
     Array.prototype.forEach.call(scroll.querySelectorAll('[data-folder]'), function (el) {
       el.addEventListener('click', function () {
-        state.folder = VAULT.folders[Number(el.getAttribute('data-folder'))];
+        state.folder = list[Number(el.getAttribute('data-folder'))];
         state.view = 'password';
         render();
       });
     });
   }
 
-  /* --- level 2b: folder password ---------------------------------------- */
+  /* --- level 2b: folder password ----------------------------------------- */
   function renderPassword() {
     var f = state.folder || {};
     scroll.innerHTML = head(t('passwordTitle') + ' ' + folderName(f), t('passwordHint'), false) +
@@ -305,7 +314,7 @@ window.BC_VAULT = {
         '<p class="vault__msg" role="status" aria-live="polite"></p>' +
         '<button type="submit" class="vault__cta">' + esc(t('open')) + '</button>' +
       '</form>' +
-      '<a href="#" class="vault__back" data-back>' + ICON_BACK + esc(t('back')) + '</a>';
+      '<a href="#" class="vault__back" data-back>' + ICON_BACK + esc(t('back')) + '</a>' + foot();
     wireClose();
 
     scroll.querySelector('[data-back]').addEventListener('click', function (e) {
@@ -327,10 +336,10 @@ window.BC_VAULT = {
         input.value = '';
         input.focus();
         root.classList.add('is-shaking');
-        setTimeout(function () { root.classList.remove('is-shaking'); }, 420);
+        setTimeout(function () { root.classList.remove('is-shaking'); }, 440);
       }
     });
-    setTimeout(function () { input.focus(); }, 40);
+    setTimeout(function () { input.focus(); }, 60);
   }
 
   /* --- level 3: photos --------------------------------------------------- */
@@ -351,8 +360,10 @@ window.BC_VAULT = {
       }).join('') + '</div>';
     }
 
-    scroll.innerHTML = head(folderName(f), items.length ? items.length + ' ' + t('photos') : '', false) + body +
-      '<a href="#" class="vault__back" data-back>' + ICON_BACK + esc(t('back')) + '</a>';
+    scroll.innerHTML = head(folderName(f), '', false) +
+      '<div class="vault__label"><span>' + esc(t('photos')) + '</span>' +
+      '<span class="vault__count">' + items.length + '</span></div>' + body +
+      '<a href="#" class="vault__back" data-back>' + ICON_BACK + esc(t('back')) + '</a>' + foot();
     wireClose();
 
     scroll.querySelector('[data-back]').addEventListener('click', function (e) {
@@ -384,7 +395,6 @@ window.BC_VAULT = {
     if (!VAULT || !VAULT.folders) return;
     build();
 
-    /* follow the site language if it changes while the vault is open */
     var lastLang = lang();
     if (window.MutationObserver) {
       new MutationObserver(function () {
