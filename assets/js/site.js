@@ -81,7 +81,14 @@
       'app.download': 'Download APK',
       'app.notify': 'Notify me by email',
       'app.notUploaded': 'APK not uploaded yet',
-      'app.copyDone': 'Copied'
+      'app.copyDone': 'Copied',
+      'dl.eyebrow': 'Downloads',
+      'dl.title': 'Get the APK',
+      'dl.sub': 'Direct download — no store, no account. Every build is listed with its size and Android version.',
+      'dl.note': 'Android may ask once to allow "Install unknown apps" for your browser. Then open the downloaded file and tap Install.',
+      'dl.download': 'Download',
+      'dl.empty': 'No builds are published yet. The first one appears here the moment it is ready.',
+      'dl.badge': 'APK'
     },
 
     gu: {
@@ -157,7 +164,14 @@
       'app.download': 'APK ડાઉનલોડ કરો',
       'app.notify': 'ઇમેઇલથી જાણ કરો',
       'app.notUploaded': 'APK હજુ અપલોડ થયું નથી',
-      'app.copyDone': 'કોપી થયું'
+      'app.copyDone': 'કોપી થયું',
+      'dl.eyebrow': 'ડાઉનલોડ',
+      'dl.title': 'APK મેળવો',
+      'dl.sub': 'સીધું ડાઉનલોડ — ના સ્ટોર, ના એકાઉન્ટ. દરેક બિલ્ડ તેના કદ અને એન્ડ્રોઇડ વર્ઝન સાથે સૂચિબદ્ધ છે.',
+      'dl.note': 'Android એક વાર તમારા બ્રાઉઝર માટે "અજાણી એપ્સ ઇન્સ્ટોલ કરવા દો" પૂછી શકે છે. પછી ડાઉનલોડ કરેલી ફાઇલ ખોલો અને Install દબાવો.',
+      'dl.download': 'ડાઉનલોડ',
+      'dl.empty': 'હજુ કોઈ બિલ્ડ પ્રકાશિત થયું નથી. પહેલું બિલ્ડ તૈયાર થતાં જ અહીં દેખાશે.',
+      'dl.badge': 'APK'
     }
   };
 
@@ -217,6 +231,7 @@
     applyCta();
     renderApps();
     renderHeroCard();
+    renderDownloads();
   }
 
   /* --- calls to action follow the catalogue state ------------------------ */
@@ -266,8 +281,8 @@
 
   /* --- catalogue -------------------------------------------------------- */
   function iconTile(app) {
-    var name = pick(app, 'name') || 'A';
-    var initials = (app.initials || String(name).replace(/\s+/g, '').slice(0, 2)).toUpperCase();
+    var latin = String(app.name || pick(app, 'name') || 'A');
+    var initials = (app.initials || latin.replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || 'A').toUpperCase();
     var c1 = app.icon || '#7C5CFF';
     var c2 = app.icon2 || '#35D6F0';
     return '<span class="app__icon" style="background:linear-gradient(135deg,' +
@@ -372,6 +387,69 @@
           link.setAttribute('aria-disabled', 'true');
           link.textContent = t('app.notUploaded');
         }).catch(function () { /* offline — leave the link */ });
+      })(links[i]);
+    }
+  }
+
+  /* --- downloads list ---------------------------------------------------- */
+  function fmtDate(d) {
+    if (!d) return '';
+    var parts = String(d).split('-');
+    if (parts.length !== 3) return d;
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var m = months[Number(parts[1]) - 1] || '';
+    return Number(parts[2]) + ' ' + m + ' ' + parts[0];
+  }
+
+  function renderDownloads() {
+    var list = document.getElementById('files');
+    if (!list) return;
+    var apps = (Array.isArray(window.BC_APPS) ? window.BC_APPS : []).filter(function (a) {
+      return a.status === 'live' && a.apkUrl;
+    });
+
+    if (!apps.length) {
+      list.innerHTML = '<li class="files__empty">' + esc(t('dl.empty')) + '</li>';
+      return;
+    }
+
+    list.innerHTML = apps.map(function (app) {
+      var bits = [];
+      if (app.apkSize) bits.push(app.apkSize);
+      if (app.minAndroid) bits.push(app.minAndroid);
+      var when = fmtDate(app.releaseDate);
+      if (when) bits.push(when);
+      var label = pick(app, 'name') + (app.version ? ' ' + app.version : '');
+
+      return '<li class="file">' +
+        '<span class="file__icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24"><path d="M14 3H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7z"/><path d="M14 3v4h4"/><path d="M12 11v5M9.8 14l2.2 2.2 2.2-2.2"/></svg>' +
+        '</span>' +
+        '<span class="file__main">' +
+          '<span class="file__name">' + esc(label) +
+            ' <span class="file__badge">' + esc(t('dl.badge')) + '</span></span>' +
+          '<span class="file__meta">' + esc(bits.join(' · ')) + '</span>' +
+        '</span>' +
+        '<a class="btn btn--primary btn--sm file__btn" href="' + esc(encodeURI(app.apkUrl)) +
+          '" download rel="noopener" data-apk="' + esc(encodeURI(app.apkUrl)) + '">' +
+          '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.6 7.4 8 10.8l3.4-3.4M3 13h10"/></svg>' +
+          esc(t('dl.download')) + '</a>' +
+      '</li>';
+    }).join('');
+
+    /* verify each file really exists before offering it */
+    var links = list.querySelectorAll('[data-apk]');
+    for (var i = 0; i < links.length; i++) {
+      (function (link) {
+        if (location.protocol === 'file:') return;
+        fetch(link.getAttribute('data-apk'), { method: 'HEAD' }).then(function (res) {
+          if (res.ok) return;
+          link.removeAttribute('href');
+          link.removeAttribute('download');
+          link.className = 'btn btn--ghost btn--sm file__btn';
+          link.setAttribute('aria-disabled', 'true');
+          link.textContent = t('app.notUploaded');
+        }).catch(function () { /* offline — leave it */ });
       })(links[i]);
     }
   }
