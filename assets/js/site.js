@@ -26,6 +26,7 @@
       'hero.pill2': 'No ads, no trackers',
       'hero.pill3': 'Direct APK',
       'status.chip': 'In development',
+      'status.chip.live': 'Available now',
       'status.name': 'First app',
       'status.k1': 'Status',
       'status.v1': 'First release in build',
@@ -101,6 +102,7 @@
       'hero.pill2': 'ના જાહેરાત, ના ટ્રેકર',
       'hero.pill3': 'સીધું APK',
       'status.chip': 'બની રહી છે',
+      'status.chip.live': 'હવે ઉપલબ્ધ',
       'status.name': 'પહેલી એપ',
       'status.k1': 'સ્થિતિ',
       'status.v1': 'પહેલી આવૃત્તિ બની રહી છે',
@@ -214,6 +216,7 @@
 
     applyCta();
     renderApps();
+    renderHeroCard();
   }
 
   /* --- calls to action follow the catalogue state ------------------------ */
@@ -228,6 +231,37 @@
     if (drawer) drawer.textContent = label;
     var hero = document.querySelector('[data-cta="hero"] span');
     if (hero) hero.textContent = heroLabel;
+  }
+
+  /* --- hero card: shows the first live app ------------------------------- */
+  function renderHeroCard() {
+    var chip = document.querySelector('[data-hero-chip]');
+    if (!chip) return;
+    var list = Array.isArray(window.BC_APPS) ? window.BC_APPS : [];
+    var live = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].status === 'live') { live = list[i]; break; }
+    }
+    if (!live) return;   /* nothing live: leave the "in development" copy */
+
+    var name = document.querySelector('[data-hero-name]');
+    var v1 = document.querySelector('[data-hero-v1]');
+    var v2 = document.querySelector('[data-hero-v2]');
+    var v3 = document.querySelector('[data-hero-v3]');
+
+    chip.textContent = t('status.chip.live');
+    if (name) name.textContent = pick(live, 'name');
+    if (v1) {
+      var bits = [];
+      if (live.version) bits.push(live.version);
+      if (live.apkSize) bits.push(live.apkSize);
+      v1.textContent = bits.join(' · ');
+    }
+    if (v2 && live.minAndroid) v2.textContent = live.minAndroid;
+    if (v3) {
+      var line = pick(live, 'tagline');
+      if (line) v3.textContent = line;
+    }
   }
 
   /* --- catalogue -------------------------------------------------------- */
@@ -288,11 +322,13 @@
 
     var details = '';
     if (live && ((app.permissions && app.permissions.length) || (app.changelog && app.changelog.length))) {
-      var perms = (app.permissions && app.permissions.length)
-        ? '<ul class="steps">' + app.permissions.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'
+      var permList = (lang === 'gu' && app.permissionsGu && app.permissionsGu.length) ? app.permissionsGu : (app.permissions || []);
+      var logList = (lang === 'gu' && app.changelogGu && app.changelogGu.length) ? app.changelogGu : (app.changelog || []);
+      var perms = permList.length
+        ? '<ul class="steps">' + permList.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'
         : '<p class="muted">' + esc(t('app.noPermissions')) + '</p>';
-      var log = (app.changelog && app.changelog.length)
-        ? '<ul class="steps">' + app.changelog.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>'
+      var log = logList.length
+        ? '<ul class="steps">' + logList.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>'
         : '';
       details = '<div class="guide" data-collapse>' +
         '<button type="button" class="guide__toggle" aria-expanded="false"><span>' + esc(t('app.details')) +
