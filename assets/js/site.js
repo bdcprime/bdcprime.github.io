@@ -230,7 +230,7 @@
 
     applyCta();
     renderApps();
-    renderHeroCard();
+    renderShowcase();
     renderDownloads();
   }
 
@@ -248,45 +248,62 @@
     if (hero) hero.textContent = heroLabel;
   }
 
-  /* --- hero card: shows the first live app ------------------------------- */
-  function renderHeroCard() {
-    var chip = document.querySelector('[data-hero-chip]');
-    if (!chip) return;
+  /* --- hero showcase: the first live app, front and centre --------------- */
+  function liveApp() {
     var list = Array.isArray(window.BC_APPS) ? window.BC_APPS : [];
-    var live = null;
     for (var i = 0; i < list.length; i++) {
-      if (list[i].status === 'live') { live = list[i]; break; }
+      if (list[i].status === 'live') return list[i];
     }
-    if (!live) return;   /* nothing live: leave the "in development" copy */
+    return null;
+  }
 
-    var name = document.querySelector('[data-hero-name]');
-    var v1 = document.querySelector('[data-hero-v1]');
-    var v2 = document.querySelector('[data-hero-v2]');
-    var v3 = document.querySelector('[data-hero-v3]');
+  function renderShowcase() {
+    var name = document.querySelector('[data-sc-name]');
+    if (!name) return;
+    var app = liveApp();
+    if (!app) return;
 
-    chip.textContent = t('status.chip.live');
-    if (name) name.textContent = pick(live, 'name');
-    if (v1) {
-      var bits = [];
-      if (live.version) bits.push(live.version);
-      if (live.apkSize) bits.push(live.apkSize);
-      v1.textContent = bits.join(' · ');
+    var iconBox = document.querySelector('[data-sc-icon]');
+    var initials = document.querySelector('[data-sc-initials]');
+    var tag = document.querySelector('[data-sc-tag]');
+    var v = document.querySelector('[data-sc-version]');
+    var sz = document.querySelector('[data-sc-size]');
+    var an = document.querySelector('[data-sc-android]');
+
+    /* the app name never translates — it is a product name */
+    name.textContent = app.name || name.textContent;
+    if (tag) tag.textContent = pick(app, 'tagline') || tag.textContent;
+    if (v && app.version) v.textContent = app.version;
+    if (sz && app.apkSize) sz.textContent = app.apkSize;
+    if (an && app.minAndroid) an.textContent = String(app.minAndroid).replace(/^Android\s*/i, '');
+
+    if (initials) {
+      initials.textContent = (app.initials || String(app.name || 'A').slice(0, 2)).toUpperCase();
     }
-    if (v2 && live.minAndroid) v2.textContent = live.minAndroid;
-    if (v3) {
-      var line = pick(live, 'tagline');
-      if (line) v3.textContent = line;
+    if (iconBox && app.iconUrl) {
+      var img = iconBox.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = '';
+        img.addEventListener('error', function () { img.remove(); });
+        iconBox.appendChild(img);
+      }
+      if (img.getAttribute('src') !== app.iconUrl) img.src = app.iconUrl;
     }
   }
 
   /* --- catalogue -------------------------------------------------------- */
   function iconTile(app) {
-    var latin = String(app.name || pick(app, 'name') || 'A');
+    var latin = String(app.name || 'A');
     var initials = (app.initials || latin.replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || 'A').toUpperCase();
     var c1 = app.icon || '#7C5CFF';
     var c2 = app.icon2 || '#35D6F0';
-    return '<span class="app__icon" style="background:linear-gradient(135deg,' +
-      esc(c1) + ',' + esc(c2) + ')" aria-hidden="true">' + esc(initials) + '</span>';
+    var img = app.iconUrl
+      ? '<img src="' + esc(app.iconUrl) + '" alt="" loading="lazy" onerror="this.remove()" ' +
+        'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
+      : '';
+    return '<span class="app__icon" style="position:relative;overflow:hidden;background:linear-gradient(135deg,' +
+      esc(c1) + ',' + esc(c2) + ')" aria-hidden="true"><span>' + esc(initials) + '</span>' + img + '</span>';
   }
 
   function featureList(app) {
@@ -299,7 +316,7 @@
 
   function appCard(app) {
     var live = app.status === 'live';
-    var name = pick(app, 'name');
+    var name = app.name || pick(app, 'name');
     var tagline = pick(app, 'tagline');
     var meta = [];
 
@@ -419,12 +436,19 @@
       if (app.minAndroid) bits.push(app.minAndroid);
       var when = fmtDate(app.releaseDate);
       if (when) bits.push(when);
-      var label = pick(app, 'name') + (app.version ? ' ' + app.version : '');
+      var label = (app.name || '') + (app.version ? ' ' + app.version : '');
 
-      return '<li class="file">' +
-        '<span class="file__icon" aria-hidden="true">' +
-          '<svg viewBox="0 0 24 24"><path d="M14 3H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7z"/><path d="M14 3v4h4"/><path d="M12 11v5M9.8 14l2.2 2.2 2.2-2.2"/></svg>' +
-        '</span>' +
+      var ini = (app.initials || String(app.name || 'A').slice(0, 2)).toUpperCase();
+      var icon = app.iconUrl
+        ? '<span class="file__icon" aria-hidden="true">' +
+            '<span class="file__initials">' + esc(ini) + '</span>' +
+            '<img src="' + esc(app.iconUrl) + '" alt="" loading="lazy" onerror="this.remove()">' +
+          '</span>'
+        : '<span class="file__icon" aria-hidden="true">' +
+            '<span class="file__initials">' + esc(ini) + '</span>' +
+          '</span>';
+
+      return '<li class="file">' + icon +
         '<span class="file__main">' +
           '<span class="file__name">' + esc(label) +
             ' <span class="file__badge">' + esc(t('dl.badge')) + '</span></span>' +

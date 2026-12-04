@@ -24,8 +24,8 @@
 <meta name="twitter:image" content="https://bdcprime.github.io/assets/img/og-image.png">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2335D6F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,Arial' font-size='17' font-weight='700' fill='%2307070C'%3EBDC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/styles.css?v=7">
-<link rel="stylesheet" href="assets/css/vault.css?v=7">
+<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<link rel="stylesheet" href="assets/css/vault.css?v=8">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -88,14 +88,6 @@
         them straight from this page. No store queue, no ads, no trackers.
       </p>
 
-      <div class="cta-row">
-        <a class="btn btn--primary" href="#apps" data-cta="hero">
-          <span data-i18n="hero.cta1">See the apps</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Write to me</a>
-      </div>
-
       <ul class="pills">
         <li data-i18n="hero.pill1">Offline first</li>
         <li data-i18n="hero.pill2">No ads, no trackers</li>
@@ -103,16 +95,33 @@
       </ul>
       </div>
 
-      <div class="status-card" aria-labelledby="status-title">
-        <div class="status-card__head">
-          <span class="status-card__chip" data-hero-chip data-i18n="status.chip">In development</span>
-          <span class="status-card__name" id="status-title" data-hero-name data-i18n="status.name">First app</span>
+      <div class="showcase" aria-labelledby="sc-name">
+        <span class="showcase__glow" aria-hidden="true"></span>
+
+        <div class="showcase__head">
+          <span class="showcase__icon" data-sc-icon>
+            <span class="showcase__initials" data-sc-initials>LX</span>
+          </span>
+          <div class="showcase__id">
+            <p class="showcase__name" id="sc-name" data-sc-name>LockX</p>
+            <p class="showcase__tag" data-sc-tag data-i18n="sc.fallbackTag">Your apps, locked.</p>
+          </div>
+          <span class="showcase__chip" data-sc-chip><i aria-hidden="true"></i><span data-i18n="sc.live">Live</span></span>
         </div>
-        <dl class="status-card__rows">
-          <div><dt data-i18n="status.k1">Status</dt><dd data-hero-v1 data-i18n="status.v1">First release in build</dd></div>
-          <div><dt data-i18n="status.k2">Target</dt><dd data-hero-v2>Android 7.0+</dd></div>
-          <div><dt data-i18n="status.k3">Promise</dt><dd data-hero-v3 data-i18n="status.v3">Offline-first · under 10 MB · no ads</dd></div>
+
+        <dl class="showcase__stats">
+          <div><dt data-i18n="sc.version">Version</dt><dd data-sc-version>v1.3.0</dd></div>
+          <div><dt data-i18n="sc.size">Size</dt><dd data-sc-size>19 MB</dd></div>
+          <div><dt data-i18n="sc.android">Android</dt><dd data-sc-android>7.0+</dd></div>
         </dl>
+
+        <div class="showcase__actions">
+          <a class="btn btn--primary showcase__cta" href="#download">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.6 7.4 8 10.8l3.4-3.4M3 13h10"/></svg>
+            <span data-i18n="sc.get">Download APK</span>
+          </a>
+          <a class="btn btn--ghost" href="#apps" data-i18n="sc.details">Details</a>
+        </div>
       </div>
     </div>
   </section>
@@ -266,8 +275,8 @@
   </div>
 </footer>
 
-<script src="assets/js/apps.js?v=7"></script>
-<script src="assets/js/site.js?v=7"></script>
-<script src="assets/js/vault.js?v=7"></script>
+<script src="assets/js/apps.js?v=8"></script>
+<script src="assets/js/site.js?v=8"></script>
+<script src="assets/js/vault.js?v=8"></script>
 </body>
 </html>

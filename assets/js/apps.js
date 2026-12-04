@@ -24,8 +24,9 @@ window.BC_APPS = [
     status: "live",
 
     name: "LockX",
-    nameGu: "લોકએક્સ",
     initials: "LX",
+    /* put the app icon here — PNG, 512×512, named lockx-icon.png */
+    iconUrl: "assets/img/lockx-icon.png",
     tagline: "Locks your apps behind a PIN and your fingerprint.",
     taglineGu: "તમારી એપ્સને પિન અને ફિંગરપ્રિન્ટ પાછળ લોક કરે.",
 
