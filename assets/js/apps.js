@@ -25,6 +25,7 @@ window.BC_APPS = [
 
     name: "LockX",
     nameGu: "લોકએક્સ",
+    initials: "LX",
     tagline: "Locks your apps behind a PIN and your fingerprint.",
     taglineGu: "તમારી એપ્સને પિન અને ફિંગરપ્રિન્ટ પાછળ લોક કરે.",
 
