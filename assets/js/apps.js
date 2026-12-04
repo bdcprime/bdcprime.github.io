@@ -1,57 +1,75 @@
 /* ==========================================================================
-   App catalogue — the only file you edit to add an app.
-   One object per app. Fields marked [ ] are placeholders to fill in.
+   App catalogue — the only file you edit to add or update an app.
+   Values below were read from the APK itself, not typed by hand:
+     package      com.aistudio.lockx.vqrkmp
+     versionName  1.3.0   (versionCode 4)
+     minSdk       24      (Android 7.0)
+     targetSdk    36
+     size         19 MB
+     sha256       185c1c2c…fc2684
    ========================================================================== */
 
-/* Site-wide switches. */
 window.BC_SITE = {
-  /* false while no app has a downloadable APK yet: the header button reads
-     "Upcoming app" and the hero button reads "Preview first app".
-     Flip to true the day the first APK is published and both switch to
-     "Get the APK" automatically. */
-  hasLiveApps: false,
+  /* true = an APK is published, so the buttons read "Get the APK".
+     Set to false and both fall back to "Upcoming app" / "Preview first app". */
+  hasLiveApps: true,
 
-  /* Where the "Notify me" button sends people. */
   notifyEmail: "bhaveshdchaudhary095@gmail.com",
-  notifySubject: "Notify me about the first BDC app"
+  notifySubject: "Notify me about the next BDC app"
 };
 
-/* The catalogue. Empty array = the "in development" card shows instead. */
 window.BC_APPS = [
   {
-    id: "first-app",
-    status: "coming_soon",            /* "coming_soon" | "live" */
+    id: "lockx",
+    status: "live",
 
-    name: "First App",                /* [App Name] */
-    nameGu: "પહેલી એપ",                /* [App Name — Gujarati] */
-    tagline: "A small Android app that works without a network.",
-    taglineGu: "નાની એન્ડ્રોઇડ એપ જે નેટવર્ક વગર ચાલે.",
+    name: "LockX",
+    nameGu: "લોકએક્સ",
+    tagline: "Locks your apps behind a PIN and your fingerprint.",
+    taglineGu: "તમારી એપ્સને પિન અને ફિંગરપ્રિન્ટ પાછળ લોક કરે.",
 
-    /* [3 Key Features] — keep each one short enough for one line on a phone. */
     features: [
+      "PIN and fingerprint unlock",
       "Works offline",
-      "Under 10 MB",
       "No ads, no trackers"
     ],
     featuresGu: [
+      "પિન અને ફિંગરપ્રિન્ટ",
       "ઓફલાઇન ચાલે",
-      "10 MB થી ઓછું",
       "ના જાહેરાત, ના ટ્રેકર"
     ],
 
-    release: "Coming soon",           /* [Target Release] */
-    releaseGu: "ટૂંક સમયમાં",
-    minAndroid: "Android 8.0+",
+    version: "v1.3.0",
+    releaseDate: "2026-12-04",
+    apkSize: "19 MB",
+    minAndroid: "Android 7.0+",
 
-    /* --- fill these in when the app goes live, then set status to "live" --- */
-    version: "",                      /* "v1.0.0" */
-    releaseDate: "",                  /* "2026-12-15" */
-    apkSize: "",                      /* "4.2 MB" */
-    apkUrl: "",                       /* "apks/first-app-v1.0.0.apk" */
-    sha256: "",                       /* full 64-character checksum */
-    permissions: [],                  /* ["Internet", "Storage"] or leave empty */
-    changelog: [],                    /* ["First release", "Offline mode added"] */
-    sourceUrl: "",                    /* "https://github.com/bdcprime/…" */
-    screenshots: []                   /* ["assets/img/app-01.png"] */
+    /* put the APK in the apks/ folder of the repository */
+    apkUrl: "apks/LockX-v1.3.0-debug.apk",
+    sha256: "185c1c2c6b97bd1a82edc76bf6ce9c21a7ea93d0bcb3359d7d3ba6fb10fc2684",
+
+    /* the permissions this build actually declares, in plain words */
+    permissions: [
+      "Display over other apps — draws the lock screen",
+      "Usage access — detects which app is opening",
+      "Fingerprint / biometric unlock",
+      "Notifications",
+      "Start at boot",
+      "Vibrate"
+    ],
+    permissionsGu: [
+      "બીજી એપ ઉપર દેખાવું — લોક સ્ક્રીન દોરવા",
+      "યુઝેજ એક્સેસ — કઈ એપ ખુલે છે તે જાણવા",
+      "ફિંગરપ્રિન્ટ / બાયોમેટ્રિક",
+      "નોટિફિકેશન",
+      "બૂટ પર શરૂ",
+      "વાઇબ્રેટ"
+    ],
+
+    changelog: ["v1.3.0 — first public build (version code 4)"],
+    changelogGu: ["v1.3.0 — પહેલું જાહેર બિલ્ડ (વર્ઝન કોડ 4)"],
+
+    sourceUrl: "",
+    screenshots: []
   }
 ];
