@@ -78,31 +78,50 @@ window.BC_APPS = [
     id: "netmirror",
     status: "live",
 
-    name: "Net Mirror",
+    name: "NetMirror",
     initials: "NM",
-    /* the icon ships as a vector file: assets/img/netmirror-icon.svg */
-    iconUrl: "assets/img/netmirror-icon.svg",
+    /* the official logo, resized to 256 px so the page stays light */
+    iconUrl: "assets/img/netmirror-icon.png",
     tagline: "Mirror your phone screen to a bigger display.",
     taglineGu: "તમારા ફોનની સ્ક્રીન મોટા ડિસ્પ્લે પર મિરર કરો.",
 
-    /* [3 key features] — fill these in from the app itself */
-    features: [],
-    featuresGu: [],
+    features: [
+      "Mirrors over Wi-Fi",
+      "No ads, no trackers",
+      "Android 7.0 and up"
+    ],
+    featuresGu: [
+      "Wi-Fi પર મિરર થાય",
+      "ના જાહેરાત, ના ટ્રેકર",
+      "એન્ડ્રોઇડ 7.0 અને ઉપર"
+    ],
 
-    release: "Available",
-    releaseGu: "ઉપલબ્ધ",
+    version: "v3.1",
+    releaseDate: "2026-12-06",
+    apkSize: "51 MB",
+    minAndroid: "Android 7.0+",
 
-    /* filled in once the APK is uploaded — see the note below */
-    version: "",
-    releaseDate: "",
-    apkSize: "",
-    minAndroid: "",
+    /* 51 MB is over GitHub's 25 MB web-upload limit, so the APK lives on a
+       GitHub Release instead of inside the repository */
+    apkUrl: "https://github.com/bdcprime/bdcprime.github.io/releases/download/NetMirror/NetMirror.apk",
+    sha256: "e78acd9ebabdfd765b7060f2b2f4fd46731baa3e501a978e7ddefde54417233d",
 
-    apkUrl: "apks/netmirror.apk",
-    sha256: "",
+    permissions: [
+      "Internet — for network mirroring",
+      "Wi-Fi state — finds the display on your network",
+      "Network state — checks the connection",
+      "Change system settings — screen timeout while mirroring"
+    ],
+    permissionsGu: [
+      "ઇન્ટરનેટ — નેટવર્ક પર મિરરિંગ માટે",
+      "Wi-Fi સ્થિતિ — તમારા નેટવર્ક પર ડિસ્પ્લે શોધે",
+      "નેટવર્ક સ્થિતિ — કનેક્શન ચેક કરે",
+      "સિસ્ટમ સેટિંગ્સ બદલવી — મિરરિંગ દરમિયાન સ્ક્રીન ટાઇમઆઉટ"
+    ],
 
-    permissions: [],
-    changelog: [],
+    changelog: ["v3.1 — first public build"],
+    changelogGu: ["v3.1 — પહેલું જાહેર બિલ્ડ"],
+
     sourceUrl: "",
     screenshots: []
   }
