@@ -452,7 +452,7 @@
         '<span class="file__main">' +
           '<span class="file__name">' + esc(label) +
             ' <span class="file__badge">' + esc(t('dl.badge')) + '</span></span>' +
-          '<span class="file__meta">' + esc(bits.join(' · ')) + '</span>' +
+          (bits.length ? '<span class="file__meta">' + esc(bits.join(' · ')) + '</span>' : '') +
         '</span>' +
         '<a class="btn btn--primary btn--sm file__btn" href="' + esc(encodeURI(app.apkUrl)) +
           '" download rel="noopener" data-apk="' + esc(encodeURI(app.apkUrl)) + '">' +

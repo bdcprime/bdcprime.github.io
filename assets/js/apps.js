@@ -73,5 +73,37 @@ window.BC_APPS = [
 
     sourceUrl: "",
     screenshots: []
+  },
+  {
+    id: "netmirror",
+    status: "live",
+
+    name: "Net Mirror",
+    initials: "NM",
+    /* the icon ships as a vector file: assets/img/netmirror-icon.svg */
+    iconUrl: "assets/img/netmirror-icon.svg",
+    tagline: "Mirror your phone screen to a bigger display.",
+    taglineGu: "તમારા ફોનની સ્ક્રીન મોટા ડિસ્પ્લે પર મિરર કરો.",
+
+    /* [3 key features] — fill these in from the app itself */
+    features: [],
+    featuresGu: [],
+
+    release: "Available",
+    releaseGu: "ઉપલબ્ધ",
+
+    /* filled in once the APK is uploaded — see the note below */
+    version: "",
+    releaseDate: "",
+    apkSize: "",
+    minAndroid: "",
+
+    apkUrl: "apks/netmirror.apk",
+    sha256: "",
+
+    permissions: [],
+    changelog: [],
+    sourceUrl: "",
+    screenshots: []
   }
 ];
